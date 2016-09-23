@@ -8,6 +8,10 @@ The LWM2M Standalone is an effort to make it possible to use CoAP and LWM2M with
 * Creating more clean and separated ip-buf and ip-address modules
 * Examples of how to use CoAP and LWM2M both over uIP and serial communication (e.g. for configuring slip radio or similar).
 
+## Requirement for supporting standalone CoAP and LWM2M
+* periodic calls into a timer subsystem 
+* handling input/output of the CoAP / LWM2M payload
+
 ## Current status
 * Initial effort to remove hard dependency to uip_buf
 * CoAP Transport API defined for incoming and outgoing data to/from CoAP
