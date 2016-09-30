@@ -20,3 +20,44 @@ The LWM2M Standalone is an effort to make it possible to use CoAP and LWM2M with
 * Example of how to use the standalone CoAP/LWM2M code in examples/oma-lwm2m/standalone which make
   use of a regular IPv4 connection for the IP-parts (illustrating that it is no longer bound to uIP).
 
+
+## Testing
+### Running the OMA LWM2M example
+Start the stand-alone example by doing the following:
+
+    cd contiki/exampls/oma-lwm2m/standalone
+    make
+    ./lwm2m-example
+
+The example application will start a CoAP server listening on
+localhost port 5683 with an example OMA LWM2M device object.
+
+To test that the LWM2M standalone can produce data the Copper (Cu) Firefox addon 
+can be used to access the LWM2M objects.
+
+1. Start the OMA LWM2M example as described above.
+
+2. Get the Copper (Cu) CoAP user-agent from
+[https://addons.mozilla.org/en-US/firefox/addon/copper-270430](https://addons.mozilla.org/en-US/firefox/addon/copper-270430).
+
+3. Start Copper and discover resources at coap://127.0.0.1:5683/
+   It should find three objects named 0, 1, and 3.
+
+4. Browse to the device type resource at coap://127.0.0.1:5683/3/0/17
+   (object 3, instance 0, resource 17) and then click ```GET```.
+   As device type the LWM2M example should return the text "lwm2m-example".
+
+5. Browse to the time resource at coap://127.0.0.1:5683/3/0/13
+   Every time you click ```GET```, it should return the number of seconds
+   since the example application was started.
+
+### Moving the example outside Contiki
+
+```bash
+cd contiki/examples/oma-lwm2m/standalone
+make copy
+```
+
+Copy the example directory contents to a directory outside Contiki.
+Remove the Makefile ```Makefile.contiki``` and the remaining Makefile
+will compile the example independent of the Contiki source tree.
