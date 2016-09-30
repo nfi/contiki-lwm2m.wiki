@@ -24,7 +24,19 @@ The LWM2M Standalone is an effort to make it possible to use CoAP and LWM2M with
 1. The network timer (ntimer) needs to have a full implementation in order to keep all periodic activities
 working in CoAP and LWM2M.
 
-2. The coap_endpoint needs to be implemented
+2. The coap_endpoint needs to be implemented (support for the addressing using this specific transport)
+```c
+/* Copy the information in an endpoint */
+void coap_endpoint_copy(coap_endpoint_t *destination,
+                        const coap_endpoint_t *from);
+
+/* Compare two endpoints */
+int coap_endpoint_cmp(const coap_endpoint_t *e1, const coap_endpoint_t *e2);
+
+/* Print the content of an endpoint */
+void coap_endpoint_print(const coap_endpoint_t *ep);
+
+```
 
 3. Finally there is need for a coat_transport
 
