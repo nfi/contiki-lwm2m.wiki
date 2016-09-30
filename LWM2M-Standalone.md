@@ -20,6 +20,25 @@ The LWM2M Standalone is an effort to make it possible to use CoAP and LWM2M with
 * Example of how to use the standalone CoAP/LWM2M code in examples/oma-lwm2m/standalone which make
   use of a regular IPv4 connection for the IP-parts (illustrating that it is no longer bound to uIP).
 
+## Needed by implementations for any other transport then uIP.
+1. The network timer (ntimer) needs to have a full implementation in order to keep all periodic activities
+working in CoAP and LWM2M.
+
+2. The coap_endpoint needs to be implemented
+
+3. Finally there is need for a coat_transport
+
+```c
+void coap_transport_init(void);
+
+void coap_send_message(const coap_endpoint_t *ep, const uint8_t *data,
+                       uint16_t length);
+
+uint8_t *coap_databuf(void);
+uint16_t coap_datalen(void);
+
+const coap_endpoint_t *coap_src_endpoint(void);
+```
 
 ## Testing
 ### Running the OMA LWM2M example
