@@ -29,16 +29,30 @@ working in CoAP and LWM2M.
 3. Finally there is need for a coat_transport
 
 ```c
+/* Initialisation of the transport */
 void coap_transport_init(void);
 
+/* send a CoAP message to a specified endpoint */
 void coap_send_message(const coap_endpoint_t *ep, const uint8_t *data,
                        uint16_t length);
 
+/* Get the data-buffer for reception of packets */
 uint8_t *coap_databuf(void);
+
+/* Get length of the data in the buffer */
 uint16_t coap_datalen(void);
 
+/* Get the endpoint of a received CoAP packet */
 const coap_endpoint_t *coap_src_endpoint(void);
 ```
+
+Note that the CoAP transport also needs to call coap_receive() when a packet
+arrived. Typically this will be like:
+
+```c
+  coap_receive(coap_src_endpoint(), coap_databuf(), coap_datalen());
+```
+
 
 ## Testing
 ### Running the OMA LWM2M example
