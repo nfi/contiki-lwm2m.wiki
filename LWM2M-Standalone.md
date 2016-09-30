@@ -38,7 +38,7 @@ void coap_endpoint_print(const coap_endpoint_t *ep);
 
 ```
 
-3. Finally there is need for a coat_transport
+3. Finally there is need for a coap_transport
 
 ```c
 /* Initialisation of the transport */
