@@ -21,8 +21,18 @@ The LWM2M Standalone is an effort to make it possible to use CoAP and LWM2M with
   use of a regular IPv4 connection for the IP-parts (illustrating that it is no longer bound to uIP).
 
 ## Needed by implementations for any other transport then uIP.
+
 1. The network timer (ntimer) needs to have a full implementation in order to keep all periodic activities
-working in CoAP and LWM2M.
+working in CoAP and LWM2M. There is an example implementation in examples/oma-lwm2m that show how to implement
+ntimer on linux.
+
+```c
+  typedef struct {
+    void     (* init)(void);
+    uint64_t (* uptime)(void);
+    void     (* update)(void);
+  } ntimer_driver_t;
+```
 
 2. The coap_endpoint needs to be implemented (support for the addressing using this specific transport)
 ```c
