@@ -17,8 +17,10 @@ The LWM2M Standalone is an effort to make it possible to use CoAP and LWM2M with
 * All processes, e-timers and other process and protothread oriented code removed or moved out to
   separat parts.
 * CoAP Transport API defined and implemented for incoming and outgoing data to/from CoAP
+* New CoAP callback API for clients not using a process.
 * Example of how to use the standalone CoAP/LWM2M code in examples/oma-lwm2m/standalone which make
   use of a regular IPv4 connection for the IP-parts (illustrating that it is no longer bound to uIP).
+  And another example with text-based in/output (hex-dump).
 
 ## Needed by implementations for any other transport then uIP.
 
