@@ -48,6 +48,9 @@ int coap_endpoint_cmp(const coap_endpoint_t *e1, const coap_endpoint_t *e2);
 /* Print the content of an endpoint */
 void coap_endpoint_print(const coap_endpoint_t *ep);
 
+/* Parse a string to an endpoint */
+int coap_endpoint_parse(const char *text, size_t size, coap_endpoint_t *ep)
+
 ```
 
 3. Finally there is need for a coap_transport
